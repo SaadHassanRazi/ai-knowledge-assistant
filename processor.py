@@ -100,3 +100,40 @@ class Processor:
             print(f"Error processing directory {directory_path}: {str(e)}")
             
         return stats
+
+def main():
+    processor = Processor()
+    
+    while True:
+        print("\n=== Knowledge Base ===")
+        print("1. Process single document")
+        print("2. Process directory")
+        print("3. Exit")
+        
+        choice = input("\nEnter your choice (1-3): ")
+        
+        if choice == "1":
+            file_path = input("Enter the path to your document: ")
+            doc_type = input("Enter document type (press Enter for 'general'): ")
+            if processor.process_document(file_path, doc_type or None):
+                print("Document processed successfully!")
+            
+        elif choice == "2":
+            dir_path = input("Enter the directory path: ")
+            doc_type = input("Enter document type (press Enter for 'general'): ")
+            stats = processor.process_directory(dir_path, doc_type or None)
+            print(f"\nProcessing complete:")
+            print(f"Total files: {stats['total']}")
+            print(f"Successfully processed: {stats['successful']}")
+            print(f"Failed: {stats['failed']}")
+            
+        elif choice == "3":
+            break
+            
+        else:
+            print("Invalid choice. Please try again.")
+
+
+
+if __name__ == "__main__":
+    main()
